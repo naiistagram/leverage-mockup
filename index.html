@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leverage Security | Professional Security Services UK</title>
+  <meta name="description" content="Leverage Security provides SIA-approved professional security services across the UK: Concierge Security, Mobile Patrol, Keyholding, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       BRAND TOKENS
+    ============================================= */
+    :root {
+      --navy:        #09143a;
+      --navy-mid:    #3d4986;
+      --slate:       #4B5779;
+      --lavender:    #F2F1FF;
+      --off-white:   #fafafa;
+      --black:       #000000;
+      --white:       #ffffff;
+      --navy-90:     rgba(9,20,58,0.9);
+      --navy-60:     rgba(9,20,58,0.6);
+      --card-shadow: 0 2px 16px rgba(9,20,58,0.08);
+      --card-shadow-hover: 0 12px 40px rgba(9,20,58,0.16);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --max-w: 1200px;
+      --section-pad: 100px 24px;
+      /* Framer-style easing curves */
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--off-white);
+      color: var(--black);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; font-family: inherit; border: none; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* =============================================
+       SCROLL PROGRESS BAR
+    ============================================= */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy-mid), #a5b4fc);
+      width: 0%;
+      z-index: 9999;
+      transition: width 0.1s linear;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* =============================================
+       UTILITIES
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: all 0.3s var(--ease-out-expo);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-primary:hover {
+      background: var(--navy-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(9,20,58,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+    }
+    .btn-white:hover {
+      background: var(--lavender);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,255,255,0.15);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy-mid);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 2px;
+      background: var(--navy-mid);
+      border-radius: 2px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.6rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .section-body {
+      font-size: 1.05rem;
+      color: var(--slate);
+      line-height: 1.78;
+      max-width: 580px;
+    }
+
+    /* =============================================
+       MOTION SYSTEM (Framer-style)
+    ============================================= */
+    [data-motion] {
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    [data-motion="fade-up"] {
+      transform: translateY(32px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+    [data-motion="fade-left"] {
+      transform: translateX(-32px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+    [data-motion="fade-right"] {
+      transform: translateX(32px);
+      transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    }
+    [data-motion="scale-up"] {
+      transform: scale(0.94) translateY(16px);
+      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-spring);
+    }
+    [data-motion="stagger-child"] {
+      transform: translateY(24px);
+      transition: opacity 0.55s var(--ease-out-expo), transform 0.55s var(--ease-out-expo);
+    }
+    [data-motion].in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Legacy classes kept for JS compatibility */
+    .fade-in, .fade-in-left { opacity: 0; }
+    .fade-in.visible, .fade-in-left.visible { opacity: 1; }
+
+    /* =============================================
+       1. STICKY NAV
+    ============================================= */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo);
+      background: transparent;
+    }
+    #nav.scrolled {
+      background: rgba(250,250,250,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 rgba(9,20,58,0.07), 0 4px 24px rgba(9,20,58,0.06);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo { display: flex; align-items: center; }
+    .nav-logo img { height: 38px; width: auto; }
+    /* Single logo, white filter over hero, natural on scrolled white nav */
+    .nav-logo img { height: 38px; width: auto; filter: brightness(0) invert(1); transition: filter 0.3s ease; }
+    .nav-logo .logo-dark { display: none; }
+    .nav-logo .logo-light { display: block; }
+    #nav.scrolled .nav-logo .logo-dark { display: block; }
+    #nav.scrolled .nav-logo .logo-light { display: none; }
+    #nav.scrolled .nav-logo img { filter: none; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.9);
+      padding: 8px 14px;
+      border-radius: 7px;
+      transition: color 0.2s, background 0.2s;
+    }
+    #nav.scrolled .nav-links a { color: var(--navy); }
+    .nav-links a:hover { background: rgba(255,255,255,0.13); }
+    #nav.scrolled .nav-links a:hover { background: var(--lavender); }
+    .nav-cta .btn-primary { padding: 10px 20px; font-size: 0.85rem; }
+    #nav.scrolled .nav-cta .btn-primary { background: var(--navy); }
+
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; padding: 8px; border-radius: 6px;
+    }
+    .nav-hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all 0.35s var(--ease-out-expo);
+    }
+    #nav.scrolled .nav-hamburger span { background: var(--navy); }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none; flex-direction: column;
+      background: rgba(250,250,250,0.97);
+      backdrop-filter: blur(16px);
+      padding: 12px 20px 24px;
+      border-top: 1px solid rgba(9,20,58,0.06);
+      box-shadow: 0 16px 48px rgba(9,20,58,0.1);
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-size: 1rem; font-weight: 500; color: var(--navy);
+      padding: 15px 0; border-bottom: 1px solid rgba(9,20,58,0.05);
+    }
+    .nav-mobile a:last-child { border-bottom: none; }
+    .nav-mobile .btn { margin-top: 16px; width: 100%; justify-content: center; }
+
+    /* =============================================
+       2. HERO
+    ============================================= */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center 30%;
+      will-change: transform;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        110deg,
+        rgba(9,20,58,0.84) 0%,
+        rgba(9,20,58,0.62) 55%,
+        rgba(61,73,134,0.3) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 140px 24px 100px;
+      width: 100%;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroEntrance 0.8s 0.1s var(--ease-out-expo) forwards;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      background: #6ee7b7; border-radius: 50%;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.75); }
+    }
+    .hero-headline {
+      font-size: clamp(2.4rem, 5.5vw, 4.4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      max-width: 750px;
+      margin-bottom: 24px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroEntrance 0.85s 0.22s var(--ease-out-expo) forwards;
+    }
+    .hero-headline em { font-style: normal; color: #a5b4fc; }
+    .hero-sub {
+      font-size: clamp(1rem, 1.6vw, 1.2rem);
+      color: rgba(255,255,255,0.78);
+      max-width: 540px;
+      line-height: 1.75;
+      margin-bottom: 44px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroEntrance 0.8s 0.38s var(--ease-out-expo) forwards;
+    }
+    .hero-ctas {
+      display: flex; flex-wrap: wrap; gap: 14px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroEntrance 0.8s 0.52s var(--ease-out-expo) forwards;
+    }
+    .hero-ctas .btn { font-size: 0.95rem; padding: 16px 32px; }
+    @keyframes heroEntrance {
+      to { opacity: 1; transform: none; }
+    }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.45);
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; z-index: 2;
+      animation: heroEntrance 1s 1s var(--ease-out-expo) forwards;
+      opacity: 0;
+    }
+    .hero-scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: scaleY(1); opacity: 0.5; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+
+    /* =============================================
+       3. STAT STRIP (with counter)
+    ============================================= */
+    #stats { background: var(--navy); }
+    .stats-inner {
+      max-width: var(--max-w); margin: 0 auto; padding: 0 24px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+    }
+    .stat-item {
+      padding: 44px 24px; text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .stat-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(165,180,252,0.06) 0%, transparent 70%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .stat-item:hover::after { opacity: 1; }
+    .stat-item:last-child { border-right: none; }
+    .stat-number {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 10px;
+      display: flex; align-items: baseline; justify-content: center; gap: 2px;
+    }
+    .stat-val { font-variant-numeric: tabular-nums; }
+    .stat-suffix { color: #a5b4fc; font-size: 0.75em; }
+    .stat-label {
+      font-size: 0.78rem; font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.07em; text-transform: uppercase;
+    }
+
+    /* =============================================
+       4. SERVICES OVERVIEW
+    ============================================= */
+    #services { padding: var(--section-pad); background: var(--off-white); }
+    .services-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 32px; margin-bottom: 56px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .service-card-featured {
+      grid-column: 1 / -1;
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--navy);
+      border-radius: var(--radius);
+      overflow: hidden; min-height: 340px;
+    }
+    .service-card-featured-content {
+      padding: 52px 48px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .service-card-featured-image { position: relative; overflow: hidden; }
+    .service-card-featured-image img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .service-card-featured:hover .service-card-featured-image img { transform: scale(1.05); }
+    .service-tag {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: rgba(165,180,252,0.18);
+      color: #a5b4fc;
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 7px 13px; border-radius: 100px;
+      border: 1px solid rgba(165,180,252,0.28);
+      margin-bottom: 22px; width: fit-content;
+    }
+    .service-tag-dot {
+      width: 6px; height: 6px;
+      background: #a5b4fc; border-radius: 50%;
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    .service-card-featured-content .svc-icon {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 13px; display: flex; align-items: center;
+      justify-content: center; margin-bottom: 16px; color: #a5b4fc;
+    }
+    .service-card-featured-content h3 {
+      font-size: 1.7rem; font-weight: 800;
+      color: var(--white); letter-spacing: -0.025em;
+      line-height: 1.2; margin-bottom: 14px;
+    }
+    .service-card-featured-content p {
+      color: rgba(255,255,255,0.68); font-size: 0.95rem;
+      line-height: 1.65; margin-bottom: 28px; flex: 1;
+    }
+    .service-card-featured-content .btn {
+      width: fit-content; background: rgba(255,255,255,0.12);
+      color: var(--white); border: 1px solid rgba(255,255,255,0.22);
+      font-size: 0.85rem; padding: 12px 22px;
+    }
+    .service-card-featured-content .btn:hover { background: rgba(255,255,255,0.22); }
+
+    .service-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1px solid rgba(9,20,58,0.06);
+      box-shadow: var(--card-shadow);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out-expo);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .service-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow: var(--card-shadow-hover);
+    }
+    .svc-icon {
+      width: 48px; height: 48px; background: var(--lavender);
+      border-radius: 11px; display: flex; align-items: center;
+      justify-content: center; color: var(--navy-mid); flex-shrink: 0;
+    }
+    .service-card h3 {
+      font-size: 1.02rem; font-weight: 700;
+      color: var(--navy); letter-spacing: -0.01em; line-height: 1.35;
+    }
+    .service-card p {
+      font-size: 0.875rem; color: var(--slate); line-height: 1.68; flex: 1;
+    }
+    .service-card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 600; color: var(--navy-mid);
+      transition: gap 0.25s var(--ease-spring);
+    }
+    .service-card:hover .service-card-link { gap: 11px; }
+
+    /* =============================================
+       5. REEL SECTION
+    ============================================= */
+    #reel { padding: var(--section-pad); background: var(--white); }
+    .reel-header { text-align: center; margin-bottom: 56px; }
+    .reel-header .section-label { justify-content: center; }
+    .reel-header .section-body { margin: 16px auto 0; }
+    .reel-layout {
+      display: grid; grid-template-columns: 1fr 300px; gap: 32px; align-items: start;
+    }
+    .video-wrap {
+      position: relative; aspect-ratio: 16/9;
+      border-radius: var(--radius); overflow: hidden;
+      background: var(--navy);
+      box-shadow: 0 16px 56px rgba(9,20,58,0.2);
+    }
+    .video-poster {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=80');
+      background-size: cover; background-position: center;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .video-wrap:hover .video-poster { transform: scale(1.04); }
+    .video-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(9,20,58,0.5) 0%, rgba(61,73,134,0.28) 100%);
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.5s var(--ease-out-expo);
+    }
+    .play-btn {
+      width: 76px; height: 76px; background: var(--white); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; border: none;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s;
+      box-shadow: 0 4px 28px rgba(0,0,0,0.22);
+    }
+    .play-btn:hover { transform: scale(1.12); box-shadow: 0 10px 48px rgba(0,0,0,0.3); }
+    .play-btn svg { margin-left: 5px; }
+    .video-label {
+      position: absolute; bottom: 20px; left: 20px;
+      background: rgba(9,20,58,0.82); backdrop-filter: blur(8px);
+      color: var(--white); font-size: 0.76rem; font-weight: 600;
+      padding: 8px 14px; border-radius: 7px; letter-spacing: 0.04em;
+    }
+    .reel-sidebar { display: flex; flex-direction: column; gap: 20px; }
+    .reel-stat-card {
+      background: var(--lavender); border-radius: var(--radius); padding: 26px;
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .reel-stat-card:hover { transform: translateY(-3px); }
+    .reel-stat-card .stat-number { font-size: 2.2rem; color: var(--navy); margin-bottom: 6px; }
+    .reel-stat-card .stat-number .stat-suffix { color: var(--navy-mid); }
+    .reel-stat-card p { font-size: 0.84rem; color: var(--slate); line-height: 1.55; }
+    .client-logos {
+      background: var(--off-white); border-radius: var(--radius); padding: 20px;
+      border: 1px solid rgba(9,20,58,0.07);
+    }
+    .client-logos-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--slate); margin-bottom: 14px;
+    }
+    .logo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .logo-box {
+      background: var(--white); border: 1px solid rgba(9,20,58,0.08);
+      border-radius: var(--radius-sm); height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .logo-box:hover { border-color: rgba(61,73,134,0.2); }
+    .logo-box-text {
+      font-size: 0.68rem; font-weight: 600;
+      color: rgba(9,20,58,0.22); letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* =============================================
+       6. WHY LEVERAGE
+    ============================================= */
+    #about { padding: var(--section-pad); background: var(--lavender); }
+    .why-header { text-align: center; margin-bottom: 64px; }
+    .why-header .section-label { justify-content: center; }
+    .why-header .section-body { margin: 16px auto 0; }
+    .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .why-card {
+      text-align: center; padding: 38px 24px; background: var(--white);
+      border-radius: var(--radius); box-shadow: 0 2px 12px rgba(9,20,58,0.05);
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out-expo);
+    }
+    .why-card:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--card-shadow-hover); }
+    .why-icon {
+      width: 62px; height: 62px; background: var(--lavender); border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 22px; color: var(--navy);
+      transition: transform 0.35s var(--ease-spring);
+    }
+    .why-card:hover .why-icon { transform: scale(1.1) rotate(-3deg); }
+    .why-card h3 { font-size: 1rem; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.35; }
+    .why-card p { font-size: 0.84rem; color: var(--slate); line-height: 1.68; }
+
+    /* =============================================
+       7. TESTIMONIALS CAROUSEL
+    ============================================= */
+    #testimonials { padding: var(--section-pad); background: var(--off-white); }
+    .testimonials-header { text-align: center; margin-bottom: 56px; }
+    .testimonials-header .section-label { justify-content: center; }
+    .testimonials-header .section-body { margin: 16px auto 0; }
+
+    .t-carousel-wrap { position: relative; }
+    .t-carousel {
+      overflow: hidden;
+      border-radius: var(--radius);
+    }
+    .t-track {
+      display: flex;
+      transition: transform 0.65s var(--ease-out-expo);
+      will-change: transform;
+    }
+    .t-slide {
+      min-width: 100%; padding: 0 4px;
+      display: flex; justify-content: center;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 52px 56px;
+      border: 1px solid rgba(9,20,58,0.07);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      width: 100%;
+      max-width: 1000px;
+    }
+    .t-card-left { display: flex; flex-direction: column; gap: 24px; }
+    .t-quote-mark {
+      font-size: 6rem; line-height: 0.6;
+      color: var(--lavender); font-family: Georgia, serif;
+      font-weight: 900; user-select: none;
+      margin-bottom: 8px;
+    }
+    .testimonial-quote {
+      font-size: 1.15rem; color: var(--navy);
+      line-height: 1.72; font-weight: 400;
+      font-style: italic;
+    }
+    .stars { display: flex; gap: 4px; }
+    .star-char { color: #fbbf24; font-size: 1.1rem; }
+    .testimonial-divider { height: 1px; background: rgba(9,20,58,0.07); }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.88rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+    .author-name { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+    .author-role { font-size: 0.78rem; color: var(--slate); line-height: 1.4; }
+
+    .t-card-right {
+      background: var(--lavender);
+      border-radius: 10px;
+      padding: 36px 32px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .t-card-right-title {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--slate); margin-bottom: 4px;
+    }
+    .t-card-stat { }
+    .t-card-stat-num {
+      font-size: 2rem; font-weight: 900; color: var(--navy);
+      letter-spacing: -0.03em; line-height: 1;
+    }
+    .t-card-stat-num span { color: var(--navy-mid); }
+    .t-card-stat-label {
+      font-size: 0.82rem; color: var(--slate); line-height: 1.5; margin-top: 4px;
+    }
+    .t-card-divider { height: 1px; background: rgba(9,20,58,0.1); }
+    .review-source {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 0.75rem; color: var(--slate); font-weight: 600;
+    }
+
+    /* Carousel nav */
+    .t-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-top: 36px;
+    }
+    .t-arrow {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--white); border: 1.5px solid rgba(9,20,58,0.12);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--navy); font-size: 1.1rem;
+      transition: all 0.3s var(--ease-spring);
+      box-shadow: 0 2px 10px rgba(9,20,58,0.07);
+    }
+    .t-arrow:hover {
+      background: var(--navy); color: var(--white); border-color: var(--navy);
+      transform: scale(1.08);
+    }
+    .t-dots { display: flex; gap: 8px; }
+    .t-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(9,20,58,0.15); border: none; padding: 0;
+      transition: all 0.35s var(--ease-spring); cursor: pointer;
+    }
+    .t-dot.active {
+      background: var(--navy); width: 24px; border-radius: 4px;
+    }
+
+    /* =============================================
+       8. SECTORS
+    ============================================= */
+    #sectors { padding: var(--section-pad); background: var(--white); }
+    .sectors-header { text-align: center; margin-bottom: 56px; }
+    .sectors-header .section-label { justify-content: center; }
+    .sectors-header .section-body { margin: 16px auto 0; }
+    .sectors-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
+    .sector-item {
+      display: flex; flex-direction: column; align-items: center; gap: 12px;
+      padding: 28px 12px; border-radius: var(--radius);
+      background: var(--off-white); border: 1px solid rgba(9,20,58,0.06);
+      text-align: center;
+      transition: all 0.35s var(--ease-spring);
+    }
+    .sector-item:hover {
+      background: var(--lavender); border-color: rgba(61,73,134,0.18);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: var(--card-shadow);
+    }
+    .sector-icon { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; color: var(--navy-mid); }
+    .sector-label { font-size: 0.75rem; font-weight: 600; color: var(--navy); line-height: 1.3; }
+
+    /* =============================================
+       9. NEWS SECTION
+    ============================================= */
+    #news { padding: var(--section-pad); background: var(--off-white); }
+    .news-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      gap: 32px; margin-bottom: 52px;
+    }
+    .news-view-all {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.85rem; font-weight: 600; color: var(--navy-mid);
+      padding: 10px 20px; border: 1.5px solid rgba(61,73,134,0.25);
+      border-radius: 7px; white-space: nowrap;
+      transition: all 0.3s var(--ease-spring);
+    }
+    .news-view-all:hover { background: var(--navy); color: var(--white); border-color: var(--navy); transform: translateY(-2px); }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    /* News tag system */
+    .news-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 5px 11px; border-radius: 100px;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .tag-company  { background: rgba(9,20,58,0.07);  color: var(--navy);     border-color: rgba(9,20,58,0.1);  }
+    .tag-officer  { background: rgba(61,73,134,0.1); color: var(--navy-mid); border-color: rgba(61,73,134,0.2); }
+    .tag-industry { background: rgba(75,87,121,0.1); color: var(--slate);    border-color: rgba(75,87,121,0.2); }
+    .tag-press    { background: rgba(16,185,129,0.1);color: #059669;         border-color: rgba(16,185,129,0.2);}
+
+    .news-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid rgba(9,20,58,0.07);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      transition: transform 0.4s var(--ease-spring), box-shadow 0.4s var(--ease-out-expo);
+    }
+    .news-card:hover { transform: translateY(-6px); box-shadow: var(--card-shadow-hover); }
+    .news-card-img {
+      position: relative; aspect-ratio: 16/10; overflow: hidden;
+    }
+    .news-card-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.7s var(--ease-out-expo);
+    }
+    .news-card:hover .news-card-img img { transform: scale(1.06); }
+    .news-card-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(9,20,58,0.12) 0%, transparent 50%);
+    }
+
+    .news-card-body { padding: 26px 28px; display: flex; flex-direction: column; flex: 1; }
+    .news-meta {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .news-date {
+      font-size: 0.75rem; color: var(--slate); font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .news-date::before {
+      content: ''; width: 3px; height: 3px; background: var(--slate);
+      border-radius: 50%; flex-shrink: 0;
+    }
+    .news-read-time {
+      font-size: 0.75rem; color: var(--slate); font-weight: 500;
+    }
+    .news-card h3 {
+      font-size: 1.08rem; font-weight: 700; color: var(--navy);
+      line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 10px;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .news-card p {
+      font-size: 0.865rem; color: var(--slate); line-height: 1.68;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+      overflow: hidden; flex: 1; margin-bottom: 22px;
+    }
+    .news-card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 16px; border-top: 1px solid rgba(9,20,58,0.06);
+    }
+    .news-read-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 700; color: var(--navy-mid);
+      transition: gap 0.25s var(--ease-spring), color 0.2s;
+    }
+    .news-card:hover .news-read-link { gap: 12px; color: var(--navy); }
+    .news-read-arrow {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--lavender); display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.3s var(--ease-spring);
+    }
+    .news-card:hover .news-read-arrow { background: var(--navy); color: white; transform: translateX(2px); }
+    .news-author-chip {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .news-author-dot {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-mid), var(--navy));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 700; color: white;
+    }
+    .news-author-name { font-size: 0.72rem; color: var(--slate); font-weight: 500; }
+
+    /* =============================================
+       10. CTA BANNER
+    ============================================= */
+    #cta { padding: 104px 24px; background: var(--navy); text-align: center; position: relative; overflow: hidden; }
+    #cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(61,73,134,0.5) 0%, transparent 70%);
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-inner .section-label { color: rgba(165,180,252,0.75); justify-content: center; }
+    .cta-inner .section-label::before { background: rgba(165,180,252,0.5); }
+    .cta-title {
+      font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 900;
+      color: var(--white); letter-spacing: -0.03em;
+      line-height: 1.12; margin-bottom: 20px; margin-top: 12px;
+    }
+    .cta-body {
+      font-size: 1.05rem; color: rgba(255,255,255,0.62);
+      line-height: 1.72; margin-bottom: 44px;
+    }
+    .cta-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .cta-actions .btn { font-size: 0.95rem; padding: 17px 36px; }
+
+    /* =============================================
+       11. FOOTER
+    ============================================= */
+    #footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 76px 24px 36px;
+    }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 280px 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 56px;
+    }
+    .footer-logo { margin-bottom: 16px; }
+    .footer-logo img { height: 36px; filter: brightness(0) invert(1); }
+    .footer-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.5); line-height: 1.7; margin-bottom: 24px; }
+    .footer-social { display: flex; gap: 10px; }
+    .social-link {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.55);
+      transition: all 0.3s var(--ease-spring);
+    }
+    .social-link:hover { background: rgba(255,255,255,0.15); color: var(--white); transform: translateY(-3px); }
+    .footer-col h4 {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a { font-size: 0.875rem; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .footer-col li a:hover { color: var(--white); }
+    .footer-contact-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+    .footer-contact-item svg { flex-shrink: 0; margin-top: 2px; color: rgba(255,255,255,0.35); }
+    .footer-contact-item a, .footer-contact-item span {
+      font-size: 0.875rem; color: rgba(255,255,255,0.6); line-height: 1.5; transition: color 0.2s;
+    }
+    .footer-contact-item a:hover { color: var(--white); }
+    .footer-divider { height: 1px; background: rgba(255,255,255,0.07); margin-bottom: 28px; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .footer-bottom p, .footer-bottom a { font-size: 0.76rem; color: rgba(255,255,255,0.3); }
+    .footer-bottom a:hover { color: rgba(255,255,255,0.6); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .sia-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 7px; padding: 7px 13px; margin-top: 18px;
+    }
+    .sia-badge span {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em;
+      color: rgba(255,255,255,0.55); text-transform: uppercase;
+    }
+    .sia-dot { width: 7px; height: 7px; background: #6ee7b7; border-radius: 50%; }
+
+    /* =============================================
+       EMPLOYEE RESOURCES
+    ============================================= */
+    #employee-resources { padding: var(--section-pad); background: var(--lavender); }
+    .resources-header { text-align: center; margin-bottom: 52px; }
+    .resources-header .section-label { justify-content: center; }
+    .resources-header .section-body { margin: 16px auto 0; }
+    .resources-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    }
+    .resource-tile {
+      background: var(--white); border-radius: var(--radius);
+      border: 1px solid rgba(9,20,58,0.07); box-shadow: var(--card-shadow);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-out-expo);
+      cursor: pointer;
+    }
+    .resource-tile:hover { transform: translateY(-5px) scale(1.01); box-shadow: var(--card-shadow-hover); }
+    .resource-thumb {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--lavender) 0%, rgba(61,73,134,0.08) 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .resource-thumb-icon { color: var(--navy-mid); opacity: 0.5; transition: transform 0.35s var(--ease-spring), opacity 0.3s; }
+    .resource-tile:hover .resource-thumb-icon { transform: scale(1.15); opacity: 0.8; }
+    .resource-type-badge {
+      position: absolute; top: 10px; right: 10px;
+      color: var(--white); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 4px;
+    }
+    .badge-pdf { background: #dc2626; }
+    .badge-doc { background: #2563eb; }
+    .badge-xls { background: #16a34a; }
+    .resource-body { padding: 18px 20px 12px; display: flex; flex-direction: column; gap: 5px; }
+    .resource-category { font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
+    .resource-title { font-size: 0.9rem; font-weight: 700; color: var(--navy); line-height: 1.35; }
+    .resource-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 20px 16px; margin-top: auto;
+      border-top: 1px solid rgba(9,20,58,0.05);
+    }
+    .resource-dl-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.77rem; font-weight: 600; color: var(--navy-mid);
+      transition: gap 0.25s var(--ease-spring), color 0.2s;
+    }
+    .resource-tile:hover .resource-dl-btn { gap: 10px; color: var(--navy); }
+    .resource-updated { font-size: 0.68rem; color: rgba(75,87,121,0.55); }
+
+    /* =============================================
+       RESPONSIVE — TABLET
+    ============================================= */
+    @media (max-width: 960px) {
+      :root { --section-pad: 72px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .service-card-featured { grid-column: 1 / -1; grid-template-columns: 1fr; min-height: auto; }
+      .service-card-featured-image { aspect-ratio: 16/7; }
+      .reel-layout { grid-template-columns: 1fr; }
+      .reel-sidebar { flex-direction: row; flex-wrap: wrap; }
+      .reel-sidebar > * { flex: 1 1 220px; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .resources-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-card { grid-template-columns: 1fr; gap: 32px; padding: 36px 32px; }
+      .t-card-right { display: none; }
+      .sectors-grid { grid-template-columns: repeat(4, 1fr); }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-header { flex-direction: column; align-items: flex-start; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    /* =============================================
+       RESPONSIVE — MOBILE
+    ============================================= */
+    @media (max-width: 600px) {
+      :root { --section-pad: 60px 20px; }
+      .stats-inner { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 28px 20px; }
+      .stat-item:last-child { border-bottom: none; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card-featured { grid-column: auto; }
+      .why-grid { grid-template-columns: 1fr; }
+      .resources-grid { grid-template-columns: 1fr; }
+      .testimonial-card { padding: 28px 24px; }
+      .t-quote-mark { font-size: 4rem; }
+      .testimonial-quote { font-size: 1rem; }
+      .sectors-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; justify-content: center; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .footer-bottom-links { flex-wrap: wrap; justify-content: center; }
+      .t-arrow { width: 38px; height: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <!-- NAV -->
+  <header id="nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="#hero">
+        <!-- Light logo shown over dark hero -->
+        <img class="logo-light" src="/assets/leverage-logo.png" alt="Leverage Security" />
+        <!-- Dark logo shown on scrolled white nav -->
+        <img class="logo-dark"  src="/assets/leverage-logo.png" alt="Leverage Security" />
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#reel">Reel</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#news">News</a>
+        <a href="#employee-resources">Resources</a>
+        <a href="#cta">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-primary" href="#cta">Get a Quote</a>
+      </div>
+      <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile" aria-hidden="true">
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reel">Reel</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#news">News</a>
+      <a href="#employee-resources">Resources</a>
+      <a href="#cta">Contact</a>
+      <a href="#cta" class="btn btn-primary">Get a Quote</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        SIA Approved · UK-Wide Coverage
+      </div>
+      <!--
+        HEADLINE OPTIONS:
+        A: "Protection That Feels Like Part of Your Team"
+        B: "Security You Can Trust. People You'll Be Proud Of."
+        C: "Raising the Standard of Security Across the UK"
+      -->
+      <h1 class="hero-headline">
+        Protection That Feels<br><em>Like Part of Your Team</em>
+      </h1>
+      <p class="hero-sub">
+        Professional Security Officers who represent your brand as much as they protect it.
+        From concierge services to mobile patrols, we provide the people who make the difference.
+      </p>
+      <div class="hero-ctas">
+        <a href="#cta" class="btn btn-primary">Request a Consultation</a>
+        <a href="#services" class="btn btn-outline">Explore Our Services</a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- STAT STRIP — [PLACEHOLDER] confirm all three figures -->
+  <section id="stats">
+    <div class="stats-inner">
+      <div class="stat-item" data-motion="fade-up">
+        <!-- [PLACEHOLDER] 150 = officer count -->
+        <div class="stat-number">
+          <span class="stat-val" data-count="150">0</span><span class="stat-suffix">+</span>
+        </div>
+        <div class="stat-label">Security Officers</div>
+      </div>
+      <div class="stat-item" data-motion="fade-up" data-delay="0.1">
+        <!-- [PLACEHOLDER] 12 = years operating -->
+        <div class="stat-number">
+          <span class="stat-val" data-count="12">0</span><span class="stat-suffix">+</span>
+        </div>
+        <div class="stat-label">Years Operating</div>
+      </div>
+      <div class="stat-item" data-motion="fade-up" data-delay="0.2">
+        <!-- [PLACEHOLDER] 85 = sites protected -->
+        <div class="stat-number">
+          <span class="stat-val" data-count="85">0</span><span class="stat-suffix">+</span>
+        </div>
+        <div class="stat-label">Sites Protected</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SERVICES — CMS NOTE FOR CLIENT PRESENTATION
+       In the live Wix build, this section is CMS-driven via a "Services" collection.
+       Each service card is generated dynamically from a dataset record rather than
+       hand-coded, enabling:
+         - Auto-generated, schema-rich individual service pages (e.g. /concierge-security,
+           /mobile-patrol) for local and service-specific SEO.
+         - New services added via the Wix CMS dashboard without touching page design.
+         - Per-service metadata (title, slug, icon type, description, featured flag,
+           London-availability tag) controlled in one place.
+       The featured "Concierge Security" card is driven by a Featured = true field
+       in the Services collection, so the hero card swaps automatically if a different
+       service is promoted in future.
+  ============================================= -->
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header">
+        <div data-motion="fade-up">
+          <p class="section-label">What We Do</p>
+          <h2 class="section-title">Security Services<br>Built Around You</h2>
+        </div>
+        <p class="section-body" data-motion="fade-up" data-delay="0.1">Every deployment is tailored to the environment, not a standard template. Our Security Officers are trained to integrate seamlessly with your operation.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card-featured" data-motion="scale-up">
+          <div class="service-card-featured-content">
+            <div>
+              <div class="service-tag"><div class="service-tag-dot"></div>Now Available in London</div>
+              <div class="svc-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/><path d="M12 14v2"/><path d="M9 21h6"/></svg>
+              </div>
+              <h3>Concierge Security That Represents Your Brand</h3>
+              <p>The front-of-house experience matters as much as the protection behind it. Our Concierge Security Officers are trained in both client hospitality and professional security, delivering a seamless first impression for visitors while maintaining complete site security.</p>
+            </div>
+            <a href="#cta" class="btn">Enquire About Concierge &rarr;</a>
+          </div>
+          <div class="service-card-featured-image">
+            <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80" alt="Professional concierge security officer" loading="lazy"/>
+          </div>
+        </article>
+
+        <article class="service-card" data-motion="stagger-child">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="M21 2l-9.6 9.6"/><path d="M15.5 7.5l3 3L22 7l-3-3"/></svg></div>
+          <h3>Keyholding &amp; Alarm Response</h3>
+          <p>Rapid response from trained Security Officers so your team never has to attend an out-of-hours incident alone.</p>
+          <a href="#cta" class="service-card-link">Learn more &rarr;</a>
+        </article>
+
+        <article class="service-card" data-motion="stagger-child">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Security Guarding That Integrates With Your Site</h3>
+          <p>Dedicated, SIA-licensed Security Officers embedded within your premises, whether permanent post or flexible cover.</p>
+          <a href="#cta" class="service-card-link">Learn more &rarr;</a>
+        </article>
+
+        <article class="service-card" data-motion="stagger-child">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <h3>Mobile Patrol: Visible, Deterrent, Reliable</h3>
+          <p>Scheduled and reactive patrols across single or multi-site estates. Documented, logged, and reported to you in real time.</p>
+          <a href="#cta" class="service-card-link">Learn more &rarr;</a>
+        </article>
+
+        <article class="service-card" data-motion="stagger-child">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="7" cy="10" r="1.5"/><circle cx="17" cy="10" r="1.5"/></svg></div>
+          <h3>Electronic Security Systems and Monitoring</h3>
+          <p>CCTV, access control, and integrated monitoring solutions installed and managed by our in-house technical team.</p>
+          <a href="#cta" class="service-card-link">Learn more &rarr;</a>
+        </article>
+
+        <article class="service-card" data-motion="stagger-child">
+          <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2 .336-3.5 2-3.5 4 0 1.381.956 2.765 2.292 3.728C6.096 11.575 6.526 12.6 7 14h2c0-1.4.474-2.425.708-3.272C11.044 9.765 12 8.38 12 7c0-2-1.5-3-2-2"/><path d="M14.5 3c-2 .336-3.5 2-3.5 4"/><path d="M7 14c0 1 .5 1.5 1 2v4h2v-4c.5-.5 1-1 1-2"/><path d="M14 14v6h2v-4l2-2V8l-2-1"/></svg></div>
+          <h3>Canine Security: Specialist Deterrence</h3>
+          <p>Experienced dog handlers with licensed Security Dogs for large events, construction, and high-risk perimeter security.</p>
+          <a href="#cta" class="service-card-link">Learn more &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REEL -->
+  <section id="reel">
+    <div class="container">
+      <div class="reel-header" data-motion="fade-up">
+        <p class="section-label">Our People. Your Premises.</p>
+        <h2 class="section-title">Real Partnerships.<br>Real Security Officers. Real Results.</h2>
+        <p class="section-body">We build lasting working relationships with the teams, tenants, and visitors in the spaces we protect.</p>
+      </div>
+      <div class="reel-layout">
+        <div class="video-wrap" id="videoWrap" data-motion="fade-left">
+          <div class="video-poster"></div>
+          <div class="video-overlay" id="videoOverlay">
+            <button class="play-btn" id="playBtn" aria-label="Play showreel video">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 3l14 9-14 9V3z" fill="#09143a"/></svg>
+            </button>
+          </div>
+          <div class="video-label">Officer Partnership Reel &middot; 2024</div>
+        </div>
+        <div class="reel-sidebar">
+          <div class="reel-stat-card" data-motion="fade-up" data-delay="0.1">
+            <!-- [PLACEHOLDER] 98 = client retention % -->
+            <div class="stat-number" style="font-size:2.2rem;color:var(--navy)">
+              <span class="stat-val" data-count="98">0</span><span class="stat-suffix" style="color:var(--navy-mid)">%</span>
+            </div>
+            <p>Client retention rate across our managed security contracts</p>
+          </div>
+          <div class="reel-stat-card" data-motion="fade-up" data-delay="0.2">
+            <!-- [PLACEHOLDER] 4 = avg response minutes -->
+            <div class="stat-number" style="font-size:2.2rem;color:var(--navy)">
+              &lt;<span class="stat-val" data-count="4">0</span><span class="stat-suffix" style="color:var(--navy-mid)"> min</span>
+            </div>
+            <p>Average alarm response time for keyholding clients</p>
+          </div>
+          <div class="client-logos" data-motion="fade-up" data-delay="0.3">
+            <p class="client-logos-label">Trusted by</p>
+            <div class="logo-grid">
+              <!-- [PLACEHOLDER] Replace with actual client logos -->
+              <div class="logo-box"><span class="logo-box-text">Client A</span></div>
+              <div class="logo-box"><span class="logo-box-text">Client B</span></div>
+              <div class="logo-box"><span class="logo-box-text">Client C</span></div>
+              <div class="logo-box"><span class="logo-box-text">Client D</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LEVERAGE -->
+  <section id="about">
+    <div class="container">
+      <div class="why-header" data-motion="fade-up">
+        <p class="section-label">Why Leverage</p>
+        <h2 class="section-title">The Leverage Difference</h2>
+        <p class="section-body">We built this company around the people who wear the uniform. When your Security Officers feel respected, they protect your space like it's their own.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card" data-motion="stagger-child">
+          <div class="why-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><path d="M18 9l2 2 4-4" stroke-width="2"/></svg></div>
+          <h3>Officer-Led, Not Just Uniforms</h3>
+          <p>Every deployment is led by experienced Security Officers who take ownership of their environment, not just a body filling a rota.</p>
+        </div>
+        <div class="why-card" data-motion="stagger-child">
+          <div class="why-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <h3>People-First Since Day One</h3>
+          <p>The Leverage family is not just a phrase. Fair pay, progression pathways, and a culture where every officer's voice is heard.</p>
+        </div>
+        <div class="why-card" data-motion="stagger-child">
+          <div class="why-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>SIA Approved</h3>
+          <p>Every officer carries a valid SIA licence. We maintain full compliance across all contracts and hold ourselves to a higher standard.</p>
+        </div>
+        <div class="why-card" data-motion="stagger-child">
+          <div class="why-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+          <h3>UK-Wide Coverage</h3>
+          <p>From London to Leeds, consistent high-quality security services wherever your business operates, single site or national estate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       EMPLOYEE RESOURCES
+       CMS NOTE: This section represents a CMS-driven repeater in the live Wix build.
+       In production, each tile pulls from a PolicyDocuments collection
+       (fields: Title, Category, Thumbnail, File, FileType, DisplayOrder, LastUpdated)
+       so new documents can be added without touching the page design.
+       The repeater auto-sorts by DisplayOrder and filters by Published = true.
+  ============================================= -->
+  <section id="employee-resources">
+    <div class="container">
+      <div class="resources-header" data-motion="fade-up">
+        <p class="section-label">For Our Team</p>
+        <h2 class="section-title">Employee Resources</h2>
+        <p class="section-body">Everything you need in one place. All policies, standards, and documents are kept up to date and available to every member of the Leverage family.</p>
+      </div>
+      <div class="resources-grid">
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            <span class="resource-type-badge badge-pdf">PDF</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Conduct</span>
+            <span class="resource-title">Code of Conduct</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Jan 2024</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg>
+            <span class="resource-type-badge badge-pdf">PDF</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Safety</span>
+            <span class="resource-title">Health &amp; Safety Policy</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Mar 2024</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/><line x1="9" y1="8" x2="15" y2="8"/></svg>
+            <span class="resource-type-badge badge-pdf">PDF</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Presentation</span>
+            <span class="resource-title">Uniform Standards Guide</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Feb 2024</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <span class="resource-type-badge badge-pdf">PDF</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Equality</span>
+            <span class="resource-title">EDI Policy</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Jan 2024</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            <span class="resource-type-badge badge-pdf">PDF</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Overview</span>
+            <span class="resource-title">Company Profile 2024</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Apr 2024</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+            <span class="resource-type-badge badge-xls">XLS</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Planning</span>
+            <span class="resource-title">2026 Officer Calendar</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Published Dec 2025</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span class="resource-type-badge badge-pdf">PDF</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Compliance</span>
+            <span class="resource-title">Modern Slavery Statement</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Jan 2024</span>
+          </div>
+        </div>
+
+        <div class="resource-tile" data-motion="stagger-child">
+          <div class="resource-thumb">
+            <svg class="resource-thumb-icon" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11" cy="14" r="3"/><path d="M13.6 16.6L16 19"/></svg>
+            <span class="resource-type-badge badge-doc">DOC</span>
+          </div>
+          <div class="resource-body">
+            <span class="resource-category">Welfare</span>
+            <span class="resource-title">Mental Health &amp; Wellbeing Guide</span>
+          </div>
+          <div class="resource-footer">
+            <span class="resource-dl-btn">Download <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+            <span class="resource-updated">Updated Mar 2024</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS CAROUSEL -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="testimonials-header" data-motion="fade-up">
+        <p class="section-label">Client Voices</p>
+        <h2 class="section-title">What Our Clients Say</h2>
+        <p class="section-body">Trusted by facilities teams, property managers, and operations directors across the UK.</p>
+      </div>
+      <div class="t-carousel-wrap" data-motion="scale-up">
+        <div class="t-carousel">
+          <div class="t-track" id="tTrack">
+
+            <div class="t-slide">
+              <div class="testimonial-card">
+                <div class="t-card-left">
+                  <div class="t-quote-mark">"</div>
+                  <div class="stars"><span class="star-char">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                  <p class="testimonial-quote">The Leverage officers feel like part of our building team. They know the tenants by name and handle every situation with professionalism and calm. Exactly what you want.</p>
+                  <div class="testimonial-divider"></div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">JM</div>
+                    <div>
+                      <div class="author-name">James M.</div>
+                      <div class="author-role">Facilities Manager, Commercial Property</div>
+                    </div>
+                  </div>
+                  <div class="review-source">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Google Review
+                  </div>
+                </div>
+                <div class="t-card-right">
+                  <p class="t-card-right-title">Contract snapshot</p>
+                  <div class="t-card-stat"><div class="t-card-stat-num">3<span>yrs</span></div><div class="t-card-stat-label">Ongoing contract tenure</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">6<span>+</span></div><div class="t-card-stat-label">Officers embedded on-site</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">100<span>%</span></div><div class="t-card-stat-label">Shift fill rate year to date</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="t-slide">
+              <div class="testimonial-card">
+                <div class="t-card-left">
+                  <div class="t-quote-mark">"</div>
+                  <div class="stars"><span class="star-char">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                  <p class="testimonial-quote">Switched to Leverage after a difficult experience with a larger firm. The difference was immediate: responsive account management and officers who actually care about the job.</p>
+                  <div class="testimonial-divider"></div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">SR</div>
+                    <div>
+                      <div class="author-name">Sarah R.</div>
+                      <div class="author-role">Head of Operations, Retail Group</div>
+                    </div>
+                  </div>
+                  <div class="review-source">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-.5 5h1v1.5l3.5 3.5-1 1L12 9.5l-3.5 3.5-1-1L11 8.5V7z" fill="#00b67a"/></svg>
+                    Trustpilot
+                  </div>
+                </div>
+                <div class="t-card-right">
+                  <p class="t-card-right-title">Contract snapshot</p>
+                  <div class="t-card-stat"><div class="t-card-stat-num">12<span>+</span></div><div class="t-card-stat-label">Retail sites covered nationally</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">&lt;2<span>hr</span></div><div class="t-card-stat-label">Average response to cover requests</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">98<span>%</span></div><div class="t-card-stat-label">Client satisfaction score</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="t-slide">
+              <div class="testimonial-card">
+                <div class="t-card-left">
+                  <div class="t-quote-mark">"</div>
+                  <div class="stars"><span class="star-char">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                  <p class="testimonial-quote">We have used Leverage for our hospital site for three years. Their officers handle a genuinely difficult environment with patience, empathy, and professionalism every single day.</p>
+                  <div class="testimonial-divider"></div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">DK</div>
+                    <div>
+                      <div class="author-name">David K.</div>
+                      <div class="author-role">Estates Director, Healthcare Trust</div>
+                    </div>
+                  </div>
+                  <div class="review-source">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                    Google Review
+                  </div>
+                </div>
+                <div class="t-card-right">
+                  <p class="t-card-right-title">Contract snapshot</p>
+                  <div class="t-card-stat"><div class="t-card-stat-num">3<span>yrs</span></div><div class="t-card-stat-label">Unbroken contract with this trust</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">24/7</div><div class="t-card-stat-label">On-site officer coverage</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">0</div><div class="t-card-stat-label">Formal complaints in last 12 months</div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="t-slide">
+              <div class="testimonial-card">
+                <div class="t-card-left">
+                  <div class="t-quote-mark">"</div>
+                  <div class="stars"><span class="star-char">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+                  <p class="testimonial-quote">What sets Leverage apart is the account management. Any issue is resolved same-day. We have never had a no-show in two years of working together. That consistency is invaluable.</p>
+                  <div class="testimonial-divider"></div>
+                  <div class="testimonial-author">
+                    <div class="author-avatar">AT</div>
+                    <div>
+                      <div class="author-name">Alicia T.</div>
+                      <div class="author-role">Property Manager, Student Accommodation</div>
+                    </div>
+                  </div>
+                  <div class="review-source">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm-.5 5h1v1.5l3.5 3.5-1 1L12 9.5l-3.5 3.5-1-1L11 8.5V7z" fill="#00b67a"/></svg>
+                    Trustpilot
+                  </div>
+                </div>
+                <div class="t-card-right">
+                  <p class="t-card-right-title">Contract snapshot</p>
+                  <div class="t-card-stat"><div class="t-card-stat-num">2<span>yrs</span></div><div class="t-card-stat-label">Active contract tenure</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">0</div><div class="t-card-stat-label">No-shows in entire contract period</div></div>
+                  <div class="t-card-divider"></div>
+                  <div class="t-card-stat"><div class="t-card-stat-num">5<span>/5</span></div><div class="t-card-stat-label">Officer quality rating from residents</div></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="t-nav">
+          <button class="t-arrow" id="tPrev" aria-label="Previous testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="t-dots" id="tDots"></div>
+          <button class="t-arrow" id="tNext" aria-label="Next testimonial">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTORS — CMS NOTE FOR CLIENT PRESENTATION
+       In the live Wix build, sectors are driven by a "Sectors" collection
+       (fields: Name, Icon, Slug, FeaturedImage, MetaDescription).
+       Each sector tile links to a dynamically generated sector landing page
+       (e.g. /sectors/healthcare, /sectors/retail) with location-specific
+       content variants for SEO targeting (e.g. "Security Services for Retail in London").
+       New sectors are added via CMS without touching the page layout.
+  ============================================= -->
+  <!-- SECTORS -->
+  <section id="sectors">
+    <div class="container">
+      <div class="sectors-header" data-motion="fade-up">
+        <p class="section-label">Sectors</p>
+        <h2 class="section-title">We Protect Every Kind of Space</h2>
+        <p class="section-body">Experienced across industries. Our Security Officers are briefed and trained for the specific demands of your environment.</p>
+      </div>
+      <div class="sectors-grid">
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><span class="sector-label">Commercial Property</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></div><span class="sector-label">Retail</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><span class="sector-label">Hospitality</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="2 20 22 20 12 4"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></div><span class="sector-label">Construction</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><span class="sector-label">Healthcare</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div><span class="sector-label">Education</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><span class="sector-label">Events</span></div>
+        <div class="sector-item" data-motion="stagger-child"><div class="sector-icon"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><span class="sector-label">Logistics</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       NEWS — CMS NOTE FOR CLIENT PRESENTATION
+       In the live Wix build, news articles are driven by a "Blog" or "Articles"
+       collection (fields: Title, Slug, Category, PublishDate, ReadTime, Author,
+       CoverImage, Excerpt, BodyContent, Featured).
+       The three cards shown here represent the three most recently published articles
+       (filtered by Published = true, sorted by PublishDate descending).
+       Category tags (Company Update, Officer Spotlight, Industry News, Press Release)
+       are a linked reference field, enabling tag-based filtering pages for SEO.
+  ============================================= -->
+  <!-- NEWS SECTION -->
+  <section id="news">
+    <div class="container">
+      <div class="news-header">
+        <div data-motion="fade-up">
+          <p class="section-label">Latest Updates</p>
+          <h2 class="section-title">News from the<br>Leverage Family</h2>
+        </div>
+        <a href="#" class="news-view-all" data-motion="fade-up" data-delay="0.1">
+          View all articles
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+      </div>
+      <div class="news-grid">
+
+        <article class="news-card" data-motion="stagger-child">
+          <div class="news-card-img">
+            <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=800&q=80" alt="London city buildings" loading="lazy"/>
+            <div class="news-card-img-overlay"></div>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-tag tag-company">Company Update</span>
+              <span class="news-date">12 Jun 2024</span>
+              <span class="news-read-time">3 min read</span>
+            </div>
+            <h3>Leverage Expands Concierge Security Operations Across Central London</h3>
+            <p>Following significant demand from property management clients, we are pleased to announce the expansion of our dedicated Concierge Security division into further zones across Central London, bringing our signature people-first service to more sites than ever before.</p>
+            <div class="news-card-footer">
+              <a href="#" class="news-read-link">
+                Read article
+                <span class="news-read-arrow">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </a>
+              <div class="news-author-chip">
+                <div class="news-author-dot">LS</div>
+                <span class="news-author-name">Leverage Team</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-motion="stagger-child">
+          <div class="news-card-img">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Professional team at work" loading="lazy"/>
+            <div class="news-card-img-overlay"></div>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-tag tag-officer">Officer Spotlight</span>
+              <span class="news-date">5 Jun 2024</span>
+              <span class="news-read-time">4 min read</span>
+            </div>
+            <h3>Meet the Team: Officers Who Go Above and Beyond Every Single Shift</h3>
+            <p>We sit down with three of our longest-serving Security Officers to hear their stories, what drew them to the profession, and why the Leverage culture keeps them here. These are the people at the heart of everything we do.</p>
+            <div class="news-card-footer">
+              <a href="#" class="news-read-link">
+                Read article
+                <span class="news-read-arrow">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </a>
+              <div class="news-author-chip">
+                <div class="news-author-dot">LS</div>
+                <span class="news-author-name">Leverage Team</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-card" data-motion="stagger-child">
+          <div class="news-card-img">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=800&q=80" alt="Professional review document" loading="lazy"/>
+            <div class="news-card-img-overlay"></div>
+          </div>
+          <div class="news-card-body">
+            <div class="news-meta">
+              <span class="news-tag tag-industry">Industry News</span>
+              <span class="news-date">28 May 2024</span>
+              <span class="news-read-time">2 min read</span>
+            </div>
+            <h3>Updated SIA Licensing Requirements: What Your Business Needs to Know</h3>
+            <p>The Security Industry Authority has published updated guidance for 2024. We break down exactly what the changes mean for businesses procuring security services, and how Leverage already exceeds every new standard across all contracts.</p>
+            <div class="news-card-footer">
+              <a href="#" class="news-read-link">
+                Read article
+                <span class="news-read-arrow">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </span>
+              </a>
+              <div class="news-author-chip">
+                <div class="news-author-dot">LS</div>
+                <span class="news-author-name">Leverage Team</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="cta">
+    <div class="cta-inner" data-motion="fade-up">
+      <p class="section-label">Get in Touch</p>
+      <h2 class="cta-title">Let's Talk About Your Security Needs</h2>
+      <p class="cta-body">Whether you need a full security assessment or a quick conversation about a specific service, our team is ready. No hard sell, just honest advice from people who know the industry.</p>
+      <div class="cta-actions">
+        <a href="mailto:info@leveragesecurity.co.uk" class="btn btn-white">Request a Consultation</a>
+        <a href="tel:+441234567890" class="btn btn-outline">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.13 19.79 19.79 0 01.07 3.5 2 2 0 012.05 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          <!-- [PLACEHOLDER] Replace phone number -->
+          Call Us
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">
+            <img src="/assets/leverage-logo.png" alt="Leverage Security" />
+          </div>
+          <p class="footer-tagline">Professional security services delivered with integrity, discretion, and genuine care for the people we protect.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Instagram"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+            <a href="#" class="social-link" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            <a href="#" class="social-link" aria-label="BlueSky"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 01-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.205-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg></a>
+          </div>
+          <div class="sia-badge"><div class="sia-dot"></div><span>SIA Approved Contractor</span></div>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Concierge Security</a></li>
+            <li><a href="#services">Security Guarding</a></li>
+            <li><a href="#services">Mobile Patrol</a></li>
+            <li><a href="#services">Keyholding &amp; Alarm Response</a></li>
+            <li><a href="#services">Electronic Security</a></li>
+            <li><a href="#services">Canine Services</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About Leverage</a></li>
+            <li><a href="#testimonials">Client Stories</a></li>
+            <li><a href="#reel">Officer Reel</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#sectors">Sectors</a></li>
+            <li><a href="#cta">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <!-- [PLACEHOLDER] Replace all contact details below -->
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.13 19.79 19.79 0 01.07 3.5 2 2 0 012.05 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            <a href="tel:+441234567890">+44 (0)1234 567 890</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:info@leveragesecurity.co.uk">info@leveragesecurity.co.uk</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>London, United Kingdom</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <!-- [PLACEHOLDER] Update year and registered company details -->
+        <p>&copy; 2024 Leverage Security Ltd. All rights reserved. Registered in England &amp; Wales.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+          <a href="#">Modern Slavery Statement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  /* ============================================
+     SCROLL PROGRESS BAR
+  ============================================ */
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+    progressBar.style.width = pct + '%';
+  }, { passive: true });
+
+  /* ============================================
+     STICKY NAV
+  ============================================ */
+  const nav = document.getElementById('nav');
+  const updateNav = () => nav.classList.toggle('scrolled', window.scrollY > 60);
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* ============================================
+     HAMBURGER
+  ============================================ */
+  const hamburger = document.getElementById('hamburger');
+  const navMobile  = document.getElementById('navMobile');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    navMobile.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    navMobile.setAttribute('aria-hidden', !open);
+  });
+  navMobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    navMobile.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    navMobile.setAttribute('aria-hidden', 'true');
+  }));
+
+  /* ============================================
+     SMOOTH SCROLL
+  ============================================ */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* ============================================
+     HERO PARALLAX
+  ============================================ */
+  const heroBg = document.getElementById('heroBg');
+  if (heroBg) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (y < window.innerHeight * 1.2) {
+        heroBg.style.transform = `translateY(${y * 0.35}px)`;
+      }
+    }, { passive: true });
+  }
+
+  /* ============================================
+     MOTION OBSERVER (Framer-style entrance)
+  ============================================ */
+  const motionEls = document.querySelectorAll('[data-motion]');
+  const staggerParents = new Set();
+
+  motionEls.forEach(el => {
+    const delay = el.dataset.delay ? parseFloat(el.dataset.delay) : 0;
+    el.style.transitionDelay = delay + 's';
+    if (el.dataset.motion === 'stagger-child') {
+      staggerParents.add(el.parentElement);
+    }
+  });
+
+  /* Auto-stagger children within the same parent */
+  staggerParents.forEach(parent => {
+    const children = parent.querySelectorAll('[data-motion="stagger-child"]');
+    children.forEach((child, i) => {
+      child.style.transitionDelay = (i * 0.08) + 's';
+    });
+  });
+
+  const motionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        motionObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  motionEls.forEach(el => motionObserver.observe(el));
+
+  /* ============================================
+     STAT COUNTER ANIMATION
+  ============================================ */
+  function easeOutExpo(t) {
+    return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  }
+
+  function animateCounter(el, target, duration = 1800) {
+    const start = performance.now();
+    const update = (now) => {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = easeOutExpo(progress);
+      el.textContent = Math.round(eased * target);
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counterEls = document.querySelectorAll('.stat-val[data-count]');
+  const counterObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        animateCounter(el, target);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counterEls.forEach(el => counterObserver.observe(el));
+
+  /* ============================================
+     TESTIMONIALS CAROUSEL
+  ============================================ */
+  const track  = document.getElementById('tTrack');
+  const dotsWrap = document.getElementById('tDots');
+  const slides = track.querySelectorAll('.t-slide');
+  const total  = slides.length;
+  let current  = 0;
+  let autoTimer;
+
+  /* Build dots */
+  slides.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.className = 't-dot' + (i === 0 ? ' active' : '');
+    dot.setAttribute('aria-label', `Go to testimonial ${i + 1}`);
+    dot.addEventListener('click', () => goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function goTo(index) {
+    current = (index + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsWrap.querySelectorAll('.t-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function startAuto() {
+    autoTimer = setInterval(() => goTo(current + 1), 5500);
+  }
+  function stopAuto() { clearInterval(autoTimer); }
+
+  document.getElementById('tPrev').addEventListener('click', () => { stopAuto(); goTo(current - 1); startAuto(); });
+  document.getElementById('tNext').addEventListener('click', () => { stopAuto(); goTo(current + 1); startAuto(); });
+
+  /* Pause on hover */
+  const carouselWrap = document.querySelector('.t-carousel-wrap');
+  carouselWrap.addEventListener('mouseenter', stopAuto);
+  carouselWrap.addEventListener('mouseleave', startAuto);
+
+  /* Touch/swipe support */
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) { stopAuto(); goTo(current + (diff > 0 ? 1 : -1)); startAuto(); }
+  });
+
+  startAuto();
+
+  /* ============================================
+     VIDEO PLAY TOGGLE
+  ============================================ */
+  const playBtn = document.getElementById('playBtn');
+  const videoOverlay = document.getElementById('videoOverlay');
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      videoOverlay.style.transition = 'opacity 0.5s cubic-bezier(0.16,1,0.3,1)';
+      videoOverlay.style.opacity = '0';
+      videoOverlay.style.pointerEvents = 'none';
+      setTimeout(() => {
+        videoOverlay.style.opacity = '1';
+        videoOverlay.style.pointerEvents = 'auto';
+      }, 4000);
+    });
+  }
+
+  /* ============================================
+     CARD TILT ON HOVER (subtle 3D, Framer-style)
+  ============================================ */
+  document.querySelectorAll('.why-card, .news-card, .service-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width  - 0.5;
+      const y = (e.clientY - r.top)  / r.height - 0.5;
+      card.style.transform = `translateY(-5px) scale(1.01) rotateX(${-y * 4}deg) rotateY(${x * 4}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.5s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease';
+    });
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.15s ease, box-shadow 0.35s ease';
+    });
+  });
+  </script>
+
+</body>
+</html>
